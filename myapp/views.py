@@ -60,3 +60,9 @@ def singlefod(req,id):
     fod_seri=FodSerializer(fod_obj,many=False)
     fod_json_data=fod_seri.data
     return Response(fod_json_data)
+
+@api_view(["DELETE"])
+def deletefod(req,id):
+    x=Food.objects.get(id=id)
+    x.delete()
+    return Response("DELETE SUCCESS")
