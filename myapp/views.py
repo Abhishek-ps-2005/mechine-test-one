@@ -26,3 +26,12 @@ def deletecate(req,id):
     x.delete()
     return Response("DELETE SUCCESS")
 
+@api_view(["POST"])
+def addcategory(req);
+    print(req.data)
+    cate_seri=CategorySerializer(data=req.data)
+    print(cate_seri.is_valid())
+    if cate_seri.is_valid():
+        cate_seri.save()
+        return Response("SAVED CATEGORY")
+    return Response(cate_seri.errors)
