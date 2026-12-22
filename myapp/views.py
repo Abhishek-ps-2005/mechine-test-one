@@ -35,3 +35,14 @@ def addcategory(req);
         cate_seri.save()
         return Response("SAVED CATEGORY")
     return Response(cate_seri.errors)
+
+@api_view(["POST"])
+def updatecategory(req,id):
+    print(req.data)
+    cate_obj=Category.objects.get(id=id)
+    cate_seri=CategorySerializer(data=req.data,instance=cate_obj,partial=False)
+    print(cate_seri.is_valid())
+    if cate_seri.is_valid():
+        cate_seri.save()
+        return Response("SAVED CATEGORY")
+    return Response(cate_seri.errors)
