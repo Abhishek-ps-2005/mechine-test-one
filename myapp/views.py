@@ -53,3 +53,10 @@ def allfod(request):
     fod_serializers=FodSerializer(fod_obj,many=True)
     fod_json_data=fod_serializers.data
     return Response(fod_json_data)
+
+@api_view(["GET"])
+def singlefod(req,id):
+    fod_obj=Food.objects.get(id=id)
+    fod_seri=FodSerializer(fod_obj,many=False)
+    fod_json_data=fod_seri.data
+    return Response(fod_json_data)
