@@ -46,3 +46,10 @@ def updatecategory(req,id):
         cate_seri.save()
         return Response("SAVED CATEGORY")
     return Response(cate_seri.errors)
+
+@api_view(["GET"])
+def allfod(request):
+    fod_obj=Food.objects.all()
+    fod_serializers=FodSerializer(fod_obj,many=True)
+    fod_json_data=fod_serializers.data
+    return Response(fod_json_data)
