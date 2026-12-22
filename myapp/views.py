@@ -66,3 +66,13 @@ def deletefod(req,id):
     x=Food.objects.get(id=id)
     x.delete()
     return Response("DELETE SUCCESS")
+
+@api_view(["POST"])
+def addfod(req):
+    print(req.data)
+    fod_seri=FodSerializer(data=req.data)
+    print(fod_seri.is_valid())
+    if fod_seri.is_valid():
+        fod_seri.save()
+        return Response("SAVED FOOD")
+    return Response(fod_seri.errors)
