@@ -20,3 +20,9 @@ def singlecategory(req,id):
     cate_json_data=cate_seri.data
     return Response(cate_json_data)
 
+@api_view(["DELETE"])
+def deletecate(req,id):
+    x=Category.objects.get(id=id)
+    x.delete()
+    return Response("DELETE SUCCESS")
+
