@@ -20,4 +20,14 @@ from myapp import views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("allcategory/",views.allcategory),
+    path("singlecategory/<int:id>",views.singlecategory),
+    path("deletecategory/<int:id>",views.deletecate),
+    path("addcategory/",views.addcategory),
+    path("updatecategory/<int:id>",views.updatecategory),
+    path("allfod/",views.allfod),
+    path("singlefood/<int:id>",views.singlefod),
+    path("deletefod/<int:id>",views.deletefod),
+    path("addfod/",views.addfod),
+    path("updatefod/<int:id>",views.updatefod),
 ]
