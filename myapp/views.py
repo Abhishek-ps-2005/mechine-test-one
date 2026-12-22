@@ -13,9 +13,10 @@ def allcategory(request):
     category_json_data=category_serializers.data
     return Response(category_json_data)
 
-@api_view
+@api_view(["GET"])
 def singlecategory(req,id):
     cate_obj=Category.objects.get(id=id)
     cate_seri=CategorySerializer(cate_obj,many=False)
     cate_json_data=cate_seri.data
     return Response(cate_json_data)
+
